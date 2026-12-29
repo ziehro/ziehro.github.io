@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chris Ziehr — Builder of Odd, Useful Things</title>
-<meta name="description" content="Portfolio of Chris Ziehr: Android apps, IoT sensor networks, AI tools and honest data science.">
+<meta name="description" content="Portfolio of Chris Ziehr: AI tools, geospatial and mineral-claim data, Android apps and honest data science.">
 <style>
 :root{
   --bg:#0a0d12; --bg2:#10151d; --card:#141a23; --line:#232c38;
@@ -119,17 +119,17 @@ footer{text-align:center;color:var(--ink3);font-size:13px;padding:30px}
 <header class="hero">
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="hero-inner">
-    <div class="kicker">Chris Ziehr · Indie developer</div>
+    <div class="kicker">Chris Ziehr · AI, data and geospatial developer</div>
     <h1>I build odd, <span class="grad">useful</span> things<br>and then measure them honestly.</h1>
-    <p class="lede">Android apps, sensor networks buried in plant pots, AI tools that run on a box under my desk, and data experiments designed to catch me fooling myself. One developer, one server, a lot of shipped work.</p>
+    <p class="lede">AI tools, mineral-claim and satellite data, Android apps, and experiments designed to catch me fooling myself. I spent about ten years in exploration drilling before this. One developer, one server, a lot of shipped work.</p>
     <div class="cta">
       <a class="btn primary" href="#work" onclick="show('cs')">See the builds</a>
       <a class="btn" href="#work" onclick="show('ds')">See the data science</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>12+</b><span>live services</span></div>
-      <div class="stat"><b>23</b><span>Android apps shipped</span></div>
-      <div class="stat"><b>1.5M</b><span>lottery draws scored</span></div>
+      <div class="stat"><b>40</b><span>live data products</span></div>
+      <div class="stat"><b>20</b><span>apps on Google Play</span></div>
+      <div class="stat"><b>311</b><span>tools in my MCP server</span></div>
       <div class="stat"><b>1</b><span>home server runs it all</span></div>
     </div>
   </div>
@@ -139,7 +139,7 @@ footer{text-align:center;color:var(--ink3);font-size:13px;padding:30px}
   <div class="tabs" role="tablist">
     <button class="tab" id="t-cs" role="tab" aria-selected="true" aria-controls="cs" onclick="show('cs')">Computer Science</button>
     <button class="tab" id="t-ds" role="tab" aria-selected="false" aria-controls="ds" onclick="show('ds')">Data Science</button>
-    <span class="spacer"></span><small>Ranked coolest first</small>
+    <span class="spacer"></span><small>Best work first</small>
   </div>
 </nav>
 
@@ -147,7 +147,7 @@ footer{text-align:center;color:var(--ink3);font-size:13px;padding:30px}
 <!-- ================= COMPUTER SCIENCE ================= -->
 <section class="panel cs" id="cs" role="tabpanel" aria-labelledby="t-cs">
   <h2>Things I've built</h2>
-  <p class="intro">Every project here is running now. Most talk to a single self-hosted Linux box: Node, Flask and Python services behind nginx, with Android clients on the other end.</p>
+  <p class="intro">Most of these are running right now, and most talk to a single self-hosted Linux box: Node, Flask and Python services behind nginx, with Android clients on the other end.</p>
 
   <article class="proj reveal" style="--glow:#ff8a3d22">
     <div class="copy">
@@ -165,25 +165,42 @@ footer{text-align:center;color:var(--ink3);font-size:13px;padding:30px}
     <div class="shots phones"><img src="img/rock1.jpg" alt="RockID result: quartzite pebble with six numbered features and a plain-language explanation" loading="lazy"><img src="img/rock2.jpg" alt="RockID tour zoomed on feature 1, sugary granular surface" loading="lazy"><img src="img/rock3.jpg" alt="RockID tour zoomed on feature 3, iron staining" loading="lazy"></div>
   </article>
 
-  <article class="proj flip reveal" style="--glow:#3fd0a822;--gx:15%">
+  <article class="proj flip reveal" style="--glow:#6aa8ff22;--gx:15%">
     <div class="copy">
       <div class="rank">02</div>
-      <h3>Listening to Plants</h3>
-      <p class="hook">ESP32 sensors wired into living plants, streaming around the clock.</p>
-      <p>Three sensor nodes read bioelectric signals from two different plants, with an open-air node as a baseline. They stream over WebSocket to a Node backend that stores every reading, draws a live dashboard, and turns the signal into sound on an "EMF Radio" page.</p>
+      <h3>DriftWest MCP Server</h3>
+      <p class="hook">311 tools that let an AI assistant query real environmental data.</p>
+      <p>MCP is the open standard for plugging AI assistants into outside tools. This server gives them live access to the feeds I run: BC mineral claims, snowpack, wildfire, river flow, crop history, satellite counts and more. An assistant can look up the answer instead of guessing it.</p>
       <ul>
-        <li><b>Firmware that heals itself:</b> WiFi recovery and over-the-air updates, so nobody has to walk over with a USB cable.</li>
-        <li><b>Storm capture:</b> it pulls Environment Canada's lightning grid every 10 minutes. When a strike lands within 25 km, it automatically archives the sensor data from before the storm, so the evidence survives the 30-day pruning.</li>
+        <li><b>Published on npm</b>, with free and paid tiers.</li>
+        <li><b>Backed by data I maintain:</b> 40 data products, each with its own scheduled updates, REST API and web page.</li>
       </ul>
-      <div class="tags"><span>ESP32 / C++</span><span>OTA</span><span>Node / WebSocket</span><span>SQLite</span><span>React</span><span>ECCC open data</span></div>
-      <div class="links"><a href="https://driftwest.xyz/emf/">Live dashboard</a></div>
+      <div class="tags"><span>Node.js</span><span>Model Context Protocol</span><span>npm</span><span>REST APIs</span><span>SQLite</span></div>
+      <div class="links"><a href="https://www.npmjs.com/package/@driftwest/mcp-server">npm</a><a href="https://github.com/ziehro/mcp-server">Code</a></div>
     </div>
-    <div class="shots wide"><img src="img/emf_old1.jpg" alt="EMF sensor readings over time" loading="lazy"></div>
+    <div class="art">
+      <svg viewBox="0 0 400 300" font-family="system-ui" role="img" aria-label="Diagram: an AI assistant calls the MCP server, which queries land, water and air data"><defs><marker id="arm" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#7c8793"/></marker></defs><rect width="400" height="300" fill="#0d1319"/><rect x="120" y="22" width="160" height="46" rx="10" fill="#141a23" stroke="#3a4552" stroke-width="1.5"/><text x="200.0" y="42.0" fill="#f4f6f8" font-size="14" font-weight="600" text-anchor="middle">AI assistant</text><text x="200.0" y="59.0" fill="#b4bcc6" font-size="11" text-anchor="middle">Claude, Cursor, others</text><path d="M200 68 L200 104" stroke="#7c8793" stroke-width="1.5" marker-end="url(#arm)"/><rect x="90" y="106" width="220" height="54" rx="10" fill="#141a23" stroke="#3fd0a8" stroke-width="1.5"/><text x="200.0" y="130.0" fill="#f4f6f8" font-size="14" font-weight="600" text-anchor="middle">DriftWest MCP server</text><text x="200.0" y="147.0" fill="#b4bcc6" font-size="11" text-anchor="middle">311 tools</text><path d="M200 160 L69 212" stroke="#7c8793" stroke-width="1.5" marker-end="url(#arm)"/><rect x="14" y="214" width="110" height="54" rx="10" fill="#141a23" stroke="#3a4552" stroke-width="1.5"/><text x="69.0" y="238.0" fill="#f4f6f8" font-size="14" font-weight="600" text-anchor="middle">Land</text><text x="69.0" y="255.0" fill="#b4bcc6" font-size="11" text-anchor="middle">claims, crops, fire</text><path d="M200 160 L200 212" stroke="#7c8793" stroke-width="1.5" marker-end="url(#arm)"/><rect x="145" y="214" width="110" height="54" rx="10" fill="#141a23" stroke="#3a4552" stroke-width="1.5"/><text x="200.0" y="238.0" fill="#f4f6f8" font-size="14" font-weight="600" text-anchor="middle">Water</text><text x="200.0" y="255.0" fill="#b4bcc6" font-size="11" text-anchor="middle">snow, rivers, coast</text><path d="M200 160 L331 212" stroke="#7c8793" stroke-width="1.5" marker-end="url(#arm)"/><rect x="276" y="214" width="110" height="54" rx="10" fill="#141a23" stroke="#3a4552" stroke-width="1.5"/><text x="331.0" y="238.0" fill="#f4f6f8" font-size="14" font-weight="600" text-anchor="middle">Air</text><text x="331.0" y="255.0" fill="#b4bcc6" font-size="11" text-anchor="middle">storms, smoke, hail</text></svg>
+    </div>
   </article>
 
-  <article class="proj reveal" style="--glow:#6aa8ff22">
+  <article class="proj reveal" style="--glow:#3fd0a822">
     <div class="copy">
       <div class="rank">03</div>
+      <h3>Nimpact AI Tutor</h3>
+      <p class="hook">Ask a question, get an answer drawn from the actual reports.</p>
+      <p>A retrieval (RAG) app for my environmental company's course and reports. It splits documents into overlapping chunks, embeds them, stores them in a vector database, and hands the closest matches to the model with each question, so answers come from our material and not only from what the model remembers.</p>
+      <p>It has a second mode that plays a client, so you can practise a consultation, and it works by voice as well as text.</p>
+      <div class="tags"><span>Python / Flask</span><span>LangChain</span><span>Gemini</span><span>Chroma</span><span>RAG</span><span>voice</span></div>
+      <div class="links"><a href="https://nimpact.ca/tutor/">Open the tutor</a></div>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 400 300" font-family="system-ui" role="img" aria-label="Diagram: reports become chunks, embeddings and a vector database, which is searched to answer a question"><defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#7c8793"/></marker></defs><rect width="400" height="300" fill="#0d1319"/><rect x="14" y="24" width="112" height="54" rx="10" fill="#141a23" stroke="#3a4552" stroke-width="1.5"/><text x="70.0" y="48.0" fill="#f4f6f8" font-size="14" font-weight="600" text-anchor="middle">Reports</text><text x="70.0" y="65.0" fill="#b4bcc6" font-size="11" text-anchor="middle">PDF, text, Markdown</text><path d="M126 51 L142 51" stroke="#7c8793" stroke-width="1.5" marker-end="url(#arr)"/><rect x="144" y="24" width="112" height="54" rx="10" fill="#141a23" stroke="#3a4552" stroke-width="1.5"/><text x="200.0" y="48.0" fill="#f4f6f8" font-size="14" font-weight="600" text-anchor="middle">Chunks</text><text x="200.0" y="65.0" fill="#b4bcc6" font-size="11" text-anchor="middle">overlapping</text><path d="M256 51 L272 51" stroke="#7c8793" stroke-width="1.5" marker-end="url(#arr)"/><rect x="274" y="24" width="112" height="54" rx="10" fill="#141a23" stroke="#3a4552" stroke-width="1.5"/><text x="330.0" y="48.0" fill="#f4f6f8" font-size="14" font-weight="600" text-anchor="middle">Embeddings</text><text x="330.0" y="65.0" fill="#b4bcc6" font-size="11" text-anchor="middle">Gemini</text><path d="M330 78 L330 118" stroke="#7c8793" stroke-width="1.5" marker-end="url(#arr)"/><rect x="244" y="120" width="142" height="54" rx="10" fill="#141a23" stroke="#3fd0a8" stroke-width="1.5"/><text x="315.0" y="144.0" fill="#f4f6f8" font-size="14" font-weight="600" text-anchor="middle">Chroma</text><text x="315.0" y="161.0" fill="#b4bcc6" font-size="11" text-anchor="middle">vector database</text><rect x="14" y="120" width="142" height="54" rx="10" fill="#141a23" stroke="#3a4552" stroke-width="1.5"/><text x="85.0" y="152.0" fill="#f4f6f8" font-size="14" font-weight="600" text-anchor="middle">Question</text><path d="M156 147 L242 147" stroke="#7c8793" stroke-width="1.5" marker-end="url(#arr)"/><text x="199" y="138" fill="#b4bcc6" font-size="11" text-anchor="middle">search</text><path d="M315 174 L250 222" stroke="#7c8793" stroke-width="1.5" marker-end="url(#arr)"/><path d="M85 174 L150 222" stroke="#7c8793" stroke-width="1.5" marker-end="url(#arr)"/><rect x="110" y="224" width="180" height="54" rx="10" fill="#141a23" stroke="#3a4552" stroke-width="1.5"/><text x="200.0" y="248.0" fill="#f4f6f8" font-size="14" font-weight="600" text-anchor="middle">Answer</text><text x="200.0" y="265.0" fill="#b4bcc6" font-size="11" text-anchor="middle">question + best matches</text></svg>
+    </div>
+  </article>
+
+  <article class="proj flip reveal" style="--glow:#6aa8ff22;--gx:15%">
+    <div class="copy">
+      <div class="rank">04</div>
       <h3>Sparky</h3>
       <p class="hook">An Android app that gives a coding AI agent a phone.</p>
       <p>Sparky connects over SSH to an AI agent running on my server. I talk to it by voice or text, and it writes code, builds Android apps and runs the servers. It talks back through the app:</p>
@@ -199,33 +216,35 @@ footer{text-align:center;color:var(--ink3);font-size:13px;padding:30px}
     <div class="shots phones"><img src="img/sparky1.jpg" alt="Sparky chat with an Install button for a freshly built APK" loading="lazy"><img src="img/sparky2.jpg" alt="Sparky Control screen: autopilot modules" loading="lazy"><img src="img/sparky3.jpg" alt="Sparky Dreams: nightly project ideas, tracked from idea to build" loading="lazy"></div>
   </article>
 
-  <article class="proj flip reveal" style="--glow:#ffd24022;--gx:15%">
-    <div class="copy">
-      <div class="rank">04</div>
-      <h3>HailStorm</h3>
-      <p class="hook">A machine-learning trading system with its own control panel.</p>
-      <p>Eight models (LSTM regression and classification) trade one stock using technical indicators and scored news sentiment. It's all watched through a Flask dashboard, a phone app and a home-screen widget. The widget shows intraday sparklines and the day's change, and its settings screen drives the server's risk controls: stop-loss, daily loss limit, and automatic suspension when a model's accuracy drops.</p>
-      <div class="tags"><span>Python</span><span>TensorFlow / Keras</span><span>Flask</span><span>Firestore</span><span>Android widget</span></div>
-      <div class="links"><a href="https://github.com/ziehro/HailStorm">Repo</a></div>
-    </div>
-    <div class="shots phones"><img src="img/hailstorm1.jpg" alt="HailStorm app main screen" loading="lazy"><img src="img/hailstorm2.jpg" alt="HailStorm statistics" loading="lazy"></div>
-  </article>
-
-  <article class="proj reveal" style="--glow:#3fd0a822">
+  <article class="proj reveal" style="--glow:#ffd24022">
     <div class="copy">
       <div class="rank">05</div>
-      <h3>BeachBook + Satellite Reports</h3>
+      <h3>20 Android Apps on Google Play</h3>
+      <p class="hook">Designed, built, published and maintained by one person.</p>
+      <p>Small, focused apps that each do one job. Card Spend logs purchases from your bank's alerts. Forecast Report Card grades the weather forecast against what happened. Clocked turns tracked hours into invoices. Scope Cam runs a USB microscope or telescope camera from your phone.</p>
+      <p>Behind them is one release pipeline: a build queue, a shared test emulator, signed uploads to Google's testing track, and nothing goes public until I approve it.</p>
+      <div class="tags"><span>Java</span><span>Kotlin</span><span>Flutter</span><span>Play Billing</span><span>release automation</span></div>
+      <div class="links"><a href="https://driftwest.xyz/">See them all</a><a href="https://play.google.com/store/apps/details?id=xyz.driftwest.spendtracker">Card Spend</a></div>
+    </div>
+    <div class="shots phones"><img src="img/app_spendtracker.jpg" alt="Card Spend: purchases logged from bank alerts" loading="lazy"><img src="img/app_forecastcard.jpg" alt="Forecast Report Card: graded forecasts" loading="lazy"><img src="img/app_clocked.jpg" alt="Clocked: one-tap work timer" loading="lazy"></div>
+  </article>
+
+  <article class="proj flip reveal" style="--glow:#3fd0a822;--gx:15%">
+    <div class="copy">
+      <div class="rank">06</div>
+      <h3>My Beach Book + Satellite Reports</h3>
       <p class="hook">A crowd-sourced ground truth for coastlines, checked from orbit.</p>
       <p>A Flutter app where people document beaches: sand, driftwood, flora and wildlife across 30+ metrics. Cloud Functions merge everyone's entries into one agreed profile per beach, shown as heatmaps.</p>
       <p>Behind it, a paid report service pulls Sentinel-2 imagery through STAC, adds NOAA charts, and emails a finished report. A photo plant-ID endpoint runs on the same box.</p>
       <div class="tags"><span>Flutter / Dart</span><span>Firebase</span><span>Sentinel-2 / STAC</span><span>Flask</span><span>Stripe</span></div>
+      <div class="links"><a href="https://play.google.com/store/apps/details?id=com.ziehro.mybeachbook">Google Play</a></div>
     </div>
     <div class="shots phones"><img src="img/beachbook1.jpg" alt="BeachBook data input" loading="lazy"><img src="img/beachbook2.jpg" alt="BeachBook beach details" loading="lazy"><img src="img/beachbook3.jpg" alt="BeachBook map" loading="lazy"></div>
   </article>
 
-  <article class="proj flip reveal" style="--glow:#6aa8ff22;--gx:15%">
+  <article class="proj reveal" style="--glow:#6aa8ff22">
     <div class="copy">
-      <div class="rank">06</div>
+      <div class="rank">07</div>
       <h3>Ground Boots</h3>
       <p class="hook">A field-survey platform that works where the signal doesn't.</p>
       <p>A native Android app for roadside fieldwork: GPS, accelerometer and cell-signal logging, photo and voice observations, stop-proximity alerts and a home-screen widget. Everything is saved offline first, marked where it was a dead zone, and synced when coverage returns. Guided routes walk the driver through a survey leg by leg, and drive, hike and bike modes tag the data for who it's useful to. On the server, every field photo goes into a queue and gets tagged with plant species automatically.</p>
@@ -234,102 +253,122 @@ footer{text-align:center;color:var(--ink3);font-size:13px;padding:30px}
     <div class="shots phones"><img src="img/boots1.jpg" alt="Ground Boots Drive screen: points, distance and dead zones logged, with drive, hike and bike modes" loading="lazy"><img src="img/boots2.jpg" alt="Ground Boots guided route, leg by leg (route end blurred)" loading="lazy"><img src="img/boots3.jpg" alt="Ground Boots settings: planned and active survey trips" loading="lazy"></div>
   </article>
 
-  <article class="proj reveal" style="--glow:#3fd0a822">
-    <div class="copy">
-      <div class="rank">07</div>
-      <h3>Saver Ferry Planner</h3>
-      <p class="hook">The cheapest way around the BC coast, on live sailings.</p>
-      <p>A route planner over the BC Ferries network. It pulls live sailing times, merges two feeds that each leave out half the fields, and estimates Saver-fare tiers from departure time. It also handles the fare quirks, like free northbound legs where the fare is only collected on the way back. It will wait for a cheaper sailing, but only within a limit you set, so it won't strand you overnight to save four dollars.</p>
-      <div class="tags"><span>Node / Express</span><span>graph search</span><span>live API merge</span></div>
-      <div class="links"><a href="https://driftwest.xyz/ferry/">Try it</a></div>
-    </div>
-    <div class="shots wide"><img src="img/ferry.jpg" alt="Saver Ferry Planner" loading="lazy"></div>
-  </article>
-
-  <article class="proj flip reveal" style="--glow:#ff8a3d22;--gx:15%">
+  <article class="proj flip reveal" style="--glow:#6aa8ff22;--gx:15%">
     <div class="copy">
       <div class="rank">08</div>
-      <h3>What's For Dinner?</h3>
-      <p class="hook">A week of meals for picky kids, cooked up by a model on my own computer.</p>
-      <p>You describe your kids and it plans seven days of meals plus the grocery list. The model runs locally through Ollama, not a cloud API. Kids' details stay in the browser: they're sent to the model for one job, used, and thrown away. Generation runs as a background job with a live "cooking" progress bar, so closing the tab doesn't lose the menu.</p>
-      <div class="tags"><span>Node</span><span>Ollama (local LLM)</span><span>SSE</span><span>privacy by design</span></div>
-      <div class="links"><a href="https://driftwest.xyz/dinner/">Try it</a></div>
+      <h3>Fight The Yacht Club</h3>
+      <p class="hook">A 3D sailing game on real coastlines.</p>
+      <p>You sail a boat through terrain built from real elevation and shoreline data. As you explore, the server fetches and caches new coastline, so the charted world grows with play. Beaches trade goods based on real My Beach Book surveys, and passing boats might want to raft up for a beer or a potato-cannon duel.</p>
+      <div class="tags"><span>Three.js</span><span>Leaflet</span><span>OpenStreetMap</span><span>elevation tiles</span><span>Node</span></div>
+      <div class="links"><a href="https://driftwest.xyz/ftyc.html">Play it</a></div>
     </div>
-    <div class="shots wide"><img src="img/dinner.jpg" alt="Dinner Helper privacy notice" loading="lazy"></div>
+    <div class="shots phones"><img src="img/ftyc1.jpg" alt="Sailing into Maple Bay with compass, wind and chart" loading="lazy"></div>
   </article>
 
-  <article class="proj reveal" style="--glow:#6aa8ff22">
+  <article class="proj reveal" style="--glow:#3fd0a822">
     <div class="copy">
       <div class="rank">09</div>
-      <h3>And more on the same box</h3>
+      <h3>Listening to Plants</h3>
+      <p class="hook">ESP32 sensors wired into living plants, feeding a live dashboard.</p>
+      <p>Sensor nodes sit on two plants, with an open-air node as a baseline. They stream over WebSocket to a Node backend that stores every reading, draws a live dashboard, and turns the signal into sound on an "EMF Radio" page.</p>
       <ul>
-        <li><b>Farm Reports:</b> satellite crop health (NDVI/NDMI) with weekly emailed snapshots and Stripe billing.</li>
-        <li><b>LottoLedger:</b> an astrological number picker whose claims are publicly tested by Sky Ledger (see the Data Science tab).</li>
-        <li><b>NewLiver:</b> a "just moved here" app with a scraped local events feed.</li>
-        <li><b>A private app store</b> for sideloading my own APKs, plus a social media scheduler and a visitor analytics server.</li>
+        <li><b>Firmware that heals itself:</b> WiFi recovery and over-the-air updates, so nobody has to walk over with a USB cable.</li>
+        <li><b>Storm capture:</b> it pulls Environment Canada's lightning grid every 10 minutes. When a strike lands within 25 km, it automatically archives the sensor data from before the storm, so the evidence survives the 30-day pruning.</li>
+        <li><b>Now being rebuilt.</b> My bench tests showed the open-air sensor mostly picks up nearby electric fields, so I'm designing a proper amplifier and plant-electrode front end.</li>
       </ul>
-      <div class="tags"><span>Python</span><span>Node</span><span>Android</span><span>nginx</span><span>systemd</span></div>
+      <div class="tags"><span>ESP32 / C++</span><span>OTA</span><span>Node / WebSocket</span><span>SQLite</span><span>React</span><span>ECCC open data</span></div>
+      <div class="links"><a href="https://driftwest.xyz/emf/">Live dashboard</a></div>
     </div>
-    <div class="shots wide"><img src="img/dinnerhero.jpg" alt="" loading="lazy" style="max-height:340px;object-fit:cover;border-radius:14px"></div>
+    <div class="shots wide"><img src="img/emf_old1.jpg" alt="EMF sensor readings over time" loading="lazy"></div>
   </article>
+
+  <article class="proj flip reveal" style="--glow:#ffd24022;--gx:15%">
+    <div class="copy">
+      <div class="rank">10</div>
+      <h3>HailStorm</h3>
+      <p class="hook">A machine-learning trading experiment, run on paper money.</p>
+      <p>An ensemble of three gradient-boosting models calls where Google's stock goes in the next 30 minutes, using market-wide context as well as the stock itself. They're refitted every night. My earlier neural networks tried to call the next 5 minutes; tested on 18 months they hadn't seen, no version had an edge, so I replaced them.</p>
+      <p>It's watched through a web dashboard, a phone app and a home-screen widget, with risk controls such as a stop-loss, a daily loss limit and automatic suspension when accuracy drops.</p>
+      <div class="tags"><span>Python</span><span>scikit-learn</span><span>walk-forward testing</span><span>Flask</span><span>Firestore</span><span>Android widget</span></div>
+      <div class="links"><a href="https://github.com/ziehro/HailStorm">Original version</a></div>
+    </div>
+    <div class="shots phones"><img src="img/hailstorm1.jpg" alt="HailStorm app main screen" loading="lazy"><img src="img/hailstorm2.jpg" alt="HailStorm statistics" loading="lazy"></div>
+  </article>
+
+
+  <h3 class="sub">Smaller builds, also live</h3>
+  <div class="earlier">
+    <div class="mini"><img src="img/ferry.jpg" alt="Saver Ferry Planner" loading="lazy"><div><b>Saver Ferry Planner</b><span>The cheapest way around the BC coast, from live sailings and fare rules.</span><br><a href="https://driftwest.xyz/ferry/">Try it</a></div></div>
+    <div class="mini"><img src="img/dinner.jpg" alt="What's For Dinner" loading="lazy"><div><b>What's For Dinner?</b><span>A week of meals for picky kids, planned by an AI model running on my own server.</span><br><a href="https://driftwest.xyz/dinner/">Try it</a></div></div>
+    <div class="mini"><div><b>The plumbing</b><span>A private app store, a social media scheduler, visitor analytics and a local events feed, all on the same box.</span></div></div>
+  </div>
 
   <h3 class="sub">Earlier work</h3>
   <div class="earlier">
-    <div class="mini"><img src="img/caloz1.jpg" alt="Caloz" loading="lazy"><div><b>Caloz</b><span>A calorie tracker built around your daily calorie delta. On Google Play.</span><br><a href="https://play.google.com/store/apps/details?id=com.ziehro.zeno">Play Store</a></div></div>
+    <div class="mini"><img src="img/caloz1.jpg" alt="Caloz" loading="lazy"><div><b>Caloz</b><span>A calorie tracker built around your daily calorie deficit. On Google Play.</span><br><a href="https://play.google.com/store/apps/details?id=com.ziehro.zeno">Play Store</a></div></div>
     <div class="mini"><img src="img/hotfacts1.jpg" alt="HotFacts" loading="lazy"><div><b>HotFacts</b><span>Type one word and get a finished YouTube fact video (script, images, voice).</span><br><a href="https://www.youtube.com/watch?v=ulBe9LpDE_U">Example video</a></div></div>
-    <div class="mini"><img src="img/luckyday1.jpg" alt="LuckyDay" loading="lazy"><div><b>LuckyDay</b><span>Matches your personal events against lunar phases to find your "luckiest" days. The question Sky Ledger later tested properly.</span></div></div>
+    <div class="mini"><img src="img/luckyday1.jpg" alt="LuckyDay" loading="lazy"><div><b>LuckyDay</b><span>Matches your personal events against lunar phases to find your "luckiest" days. The question Sky Ledger later tested properly.</span><br><a href="https://play.google.com/store/apps/details?id=com.ziehro.luckyday">Play Store</a></div></div>
   </div>
 </section>
 
 <!-- ================= DATA SCIENCE ================= -->
 <section class="panel ds" id="ds" role="tabpanel" aria-labelledby="t-ds" hidden>
   <h2>Experiments built not to fool me</h2>
-  <p class="intro">Anyone can find a pattern. Most of the work here goes into what happens next: the rule gets registered, then it's scored only on data it hasn't seen yet.</p>
+  <p class="intro">Anyone can find a pattern. Most of the work here goes into what happens next: testing it on data it hasn't seen, checking it against someone else's count, and publishing the weak spots.</p>
+
+  <article class="proj wide-art reveal" style="--glow:#ff8a3d22">
+    <div class="copy">
+      <div class="rank">01</div>
+      <h3>BC River Gold Claim Watch</h3>
+      <p class="hook">Every placer claim in the province, scored and watched twice a day.</p>
+      <p>It pulls BC's public mineral title file, works out how long each of about 8,400 claims has left, and scores the ground from 0 to 100 using 50,000 government stream samples and 47,000 past claims. Each run logs what was renewed, lapsed or newly applied for, and emails people watching an area.</p>
+      <ul>
+        <li><b>I tested the score and published the answer.</b> On 42,717 past claims, 15.5% of high scorers are still held today against 8.1% of low scorers. That's a real but weak signal, so it's sold as a way to sort claims, not as an estimate of gold.</li>
+        <li><b>It refuses bad data.</b> If over 300 titles vanish at once, the build stops and emails me.</li>
+      </ul>
+      <div class="tags"><span>Python</span><span>Node</span><span>SQLite</span><span>GIS / WFS</span><span>geochemistry</span><span>PDF reports</span></div>
+      <div class="links"><a href="https://driftwest.xyz/gold-claims.html">Live map</a></div>
+    </div>
+    <div class="shots wide"><img src="img/goldclaims.jpg" alt="Map of BC placer claims ending within 90 days, coloured by ground score" loading="lazy"></div>
+  </article>
+
+  <article class="proj flip reveal" style="--glow:#6aa8ff26;--gx:15%">
+    <div class="copy">
+      <div class="rank">02</div>
+      <h3>Ships at Anchor</h3>
+      <p class="hook">Counting freighters off Vancouver from space, through cloud and dark.</p>
+      <p>A ship finder reads Sentinel-1 radar images and counts large ships in English Bay and at 32 overflow berths in the Gulf Islands. It has worked through more than 1,000 satellite passes since 2014, and it learned where the berths are from ten years of ships sitting in them.</p>
+      <ul>
+        <li><b>Checked by eye:</b> on 18 hand counts it was never off by more than one ship.</li>
+        <li><b>Checked against the port:</b> compared with the port authority's own figures on 8 dates, 5 were within 3 points and the worst was 10 off.</li>
+      </ul>
+      <div class="tags"><span>Python</span><span>Sentinel-1 radar</span><span>STAC</span><span>target detection</span><span>Node</span></div>
+      <div class="links"><a href="https://driftwest.xyz/ships-at-anchor.html">Latest count</a></div>
+    </div>
+    <div class="shots wide" style="flex-direction:column"><img src="img/ships1.jpg" alt="Latest count: 13 ships at the overflow berths, 16 in English Bay on December 23, 2026" loading="lazy"><img src="img/ships2.jpg" alt="Bar chart of average ships at the overflow berths per year, from 2.3 in 2016 to a peak of 15.8 in 2023" loading="lazy"></div>
+  </article>
 
   <article class="proj wide-art reveal" style="--glow:#6aa8ff26">
     <div class="copy">
-      <div class="rank">01</div>
+      <div class="rank">03</div>
       <h3>Sky Ledger</h3>
-      <p class="hook">Does astrology beat random at Keno? A standing experiment says no.</p>
-      <p>A daemon collects every BC Keno draw, one every five minutes, going back years. It searches thousands of candidate "cosmic" rules (planet phases, the Moon over a given city, hot and cold numbers) and scores each one.</p>
+      <p class="hook">Does astrology beat random at Keno? Over 3.5 million draws, my own picker doesn't.</p>
+      <p>A daemon collects every BC Keno draw, one every few minutes, going back to 1995. It searches thousands of candidate "cosmic" rules (planet phases, the Moon over a given city, hot and cold numbers) and scores each one.</p>
       <ul>
         <li><b>A rule's history is only evidence after it was found.</b> It's scored only on draws that came after it was registered. How good it looked when found is stored separately and never counts.</li>
         <li><b>The bar goes up with the size of the search.</b> The more rules searched, the higher the bar each one must clear, for life.</li>
         <li><b>The search is proven to work.</b> Planted-edge tests show it finds a real signal when one exists.</li>
       </ul>
-      <p>The chart shows the result. Rules that looked striking when found (orange, |z| ≈ 3) fall back into noise once they're tested on new draws (blue).</p>
+      <p>The chart shows the result. Rules that looked striking when found (orange, |z| ≈ 3) mostly fall back into noise once they're tested on new draws (blue).</p>
+      <p>Two of the 296 rules are past their bar right now. They're the same picker with the sky shifted by 15 minutes and by an hour, hitting about 1% more often than chance. That isn't proof of anything yet, so they stay on trial.</p>
       <div class="tags"><span>Python</span><span>SQLite</span><span>incremental scoring</span><span>multiple-comparison control</span><span>Java ephemeris</span></div>
     </div>
     <div class="chart" id="skychart">
       <h4>Striking in-sample, ordinary after</h4>
-      <p class="cap"><span id="sk-draws"></span> draws · <span id="sk-rules"></span> rules on trial · <b style="color:#fff">0 standing</b></p>
+      <p class="cap"><span id="sk-draws"></span> draws · <span id="sk-rules"></span> rules on trial · <b style="color:#fff"><span id="sk-standing"></span> past their bar</b></p>
       <div class="legend"><span><i style="background:var(--s2)"></i>when discovered</span><span><i style="background:var(--s1)"></i>on new draws only</span></div>
       <svg id="sk" role="img" aria-label="Dumbbell chart of absolute z-score per rule, in-sample versus out-of-sample"></svg>
       <details class="tbl"><summary>Table view</summary><table id="sktbl"><tr><th>Rule</th><th>|z| found</th><th>|z| after</th><th>new draws</th></tr></table></details>
-    </div>
-  </article>
-
-  <article class="proj flip reveal" style="--glow:#3fd0a822;--gx:15%">
-    <div class="copy">
-      <div class="rank">02</div>
-      <h3>Storm Window</h3>
-      <p class="hook">Do plant sensors change before a storm arrives?</p>
-      <p>For each weather warning, the analysis compares the baseline node's signal in the hours before it with the same hours on the seven days before. That control is built in. It's joined to hourly local weather and a 2.5 km lightning grid from Environment Canada, and every storm near the farm is archived for good. The FFT view below is from the first version.</p>
-      <div class="tags"><span>Node</span><span>SQLite</span><span>ECCC datamart</span><span>FFT</span><span>paired controls</span></div>
-    </div>
-    <div class="shots wide"><img src="img/emf_fft.jpg" alt="Sensor FFT" loading="lazy"></div>
-  </article>
-
-  <article class="proj reveal" style="--glow:#3fd0a822">
-    <div class="copy">
-      <div class="rank">03</div>
-      <h3>Satellite Crop Health</h3>
-      <p class="hook">Years of Sentinel-2 imagery turned into a "fix this corner" map.</p>
-      <p>Draw your field and get NDVI and NDMI (plant vigour and moisture) through the season, a six-month comparison grid with rainfall, a 10 km regional context image, and a multi-year heatmap of the spots that keep underperforming. It's sold as one-off and weekly reports.</p>
-      <div class="tags"><span>Python</span><span>STAC</span><span>rasterio</span><span>NDVI / NDMI</span><span>Stripe</span></div>
-    </div>
-    <div class="art" aria-label="Illustration of a field heatmap">
-      <svg viewBox="0 0 400 300" id="ndvi"></svg>
     </div>
   </article>
 
@@ -350,9 +389,61 @@ footer{text-align:center;color:var(--ink3);font-size:13px;padding:30px}
     <div class="shots"><img src="img/hunch_map.jpg" style="width:58%;align-self:flex-start" alt="Field Hunch heat map of a central Alberta field with a farmer-drawn problem zone (red) and good zone (green)" loading="lazy"><img src="img/hunch_result.jpg" style="width:38%" alt="Field Hunch results: the satellite doesn't see the problem zone as worse and points to a one-off bad year" loading="lazy"></div>
   </article>
 
-  <article class="proj reveal" style="--glow:#ff8a3d22">
+  <article class="proj wide-art reveal" style="--glow:#3fd0a822">
     <div class="copy">
       <div class="rank">05</div>
+      <h3>Snowpack Catch-Up Odds</h3>
+      <p class="hook">Will BC's mountain snow recover by April? A probability, with its test score attached.</p>
+      <p>Daily readings from 120+ snow stations become the odds of each river basin getting back to 90% of normal by April 1, adjusted for El Niño.</p>
+      <ul>
+        <li><b>The pass marks were written down first.</b> The method was chosen on winters up to 2011, then scored once on 2012 to 2026. It passed all four marks.</li>
+        <li><b>The weak spot is on the page.</b> Mid-range odds run too hopeful: at stations, "about 50%" happened about 40% of the time.</li>
+      </ul>
+      <div class="tags"><span>Python</span><span>probability forecasting</span><span>blind testing</span><span>calibration</span><span>Brier score</span></div>
+      <div class="links"><a href="https://driftwest.xyz/snowpack-odds.html">Today's odds</a></div>
+    </div>
+    <div class="shots wide"><img src="img/snowpack.jpg" alt="Table of BC river basins with percent of normal snow and odds of recovery by April 1" loading="lazy"></div>
+  </article>
+
+  <article class="proj flip reveal" style="--glow:#3fd0a822;--gx:15%">
+    <div class="copy">
+      <div class="rank">06</div>
+      <h3>Satellite Crop Health</h3>
+      <p class="hook">Years of Sentinel-2 imagery turned into a "fix this corner" map.</p>
+      <p>Draw your field and get NDVI and NDMI (plant vigour and moisture) through the season, a six-month comparison grid with rainfall, a 10 km regional context image, and a multi-year heatmap of the spots that keep underperforming. It's sold as one-off and weekly reports.</p>
+      <div class="tags"><span>Python</span><span>STAC</span><span>rasterio</span><span>NDVI / NDMI</span><span>Stripe</span></div>
+    </div>
+    <div class="art" aria-label="Illustration of a field heatmap">
+      <svg viewBox="0 0 400 300" id="ndvi"></svg>
+    </div>
+  </article>
+
+  <article class="proj reveal" style="--glow:#6aa8ff22">
+    <div class="copy">
+      <div class="rank">07</div>
+      <h3>Coastal Ground Truth</h3>
+      <p class="hook">What people report on the beach, compared with what the satellite sees.</p>
+      <p>This started as an analysis of 250 North American beaches: composition, wildlife and driftwood from BeachBook contributions. It's now the ground-truth layer checked against Sentinel-2 scenes for the same stretches of coast.</p>
+      <div class="tags"><span>Python</span><span>Pandas</span><span>Folium</span><span>Sentinel-2</span></div>
+      <div class="links"><a href="https://github.com/ziehro/DataSciencePortfolio-Chris-Ziehr/tree/main/BeachDataAnalysis">Original analysis</a></div>
+    </div>
+    <div class="shots phones"><img src="img/beachmap.jpg" alt="Beach data map" loading="lazy"></div>
+  </article>
+
+  <article class="proj flip reveal" style="--glow:#3fd0a822;--gx:15%">
+    <div class="copy">
+      <div class="rank">08</div>
+      <h3>Storm Window</h3>
+      <p class="hook">Do the sensors change before a storm arrives?</p>
+      <p>For each weather warning, the analysis compares the baseline node's signal in the hours before it with the same hours on the seven days before. That control is built in. It's joined to hourly local weather and a 2.5 km lightning grid from Environment Canada, and storms near the farm are archived for good. No conclusion yet: the baseline sensor is being rebuilt. The FFT view shown is from the first version.</p>
+      <div class="tags"><span>Node</span><span>SQLite</span><span>ECCC datamart</span><span>FFT</span><span>paired controls</span></div>
+    </div>
+    <div class="shots wide"><img src="img/emf_fft.jpg" alt="Sensor FFT" loading="lazy"></div>
+  </article>
+
+  <article class="proj reveal" style="--glow:#ff8a3d22">
+    <div class="copy">
+      <div class="rank">09</div>
       <h3>Joules per Answer</h3>
       <p class="hook">What does one local AI answer cost in electricity?</p>
       <p>Every local LLM generation on the server is wrapped in CPU and memory power readings (Intel RAPL), minus an idle baseline measured every 15 minutes. The ledger is published live, and a daily honesty check fails loudly if the meter stops reading.</p>
@@ -371,17 +462,6 @@ footer{text-align:center;color:var(--ink3);font-size:13px;padding:30px}
     </div>
   </article>
 
-  <article class="proj flip reveal" style="--glow:#6aa8ff22;--gx:15%">
-    <div class="copy">
-      <div class="rank">06</div>
-      <h3>Coastal Ground Truth</h3>
-      <p class="hook">What people report on the beach, compared with what the satellite sees.</p>
-      <p>This started as an analysis of 250 North American beaches: composition, wildlife and driftwood from BeachBook contributions. It's now the ground-truth layer checked against Sentinel-2 scenes for the same stretches of coast.</p>
-      <div class="tags"><span>Python</span><span>Pandas</span><span>Folium</span><span>Sentinel-2</span></div>
-      <div class="links"><a href="https://github.com/ziehro/DataSciencePortfolio-Chris-Ziehr/tree/main/BeachDataAnalysis">Original analysis</a></div>
-    </div>
-    <div class="shots phones"><img src="img/beachmap.jpg" alt="Beach data map" loading="lazy"></div>
-  </article>
 
   <h3 class="sub">Earlier work</h3>
   <div class="earlier">
@@ -394,8 +474,9 @@ footer{text-align:center;color:var(--ink3);font-size:13px;padding:30px}
 <section class="about reveal">
   <div>
     <h2>About</h2>
-    <p>I'm a self-taught, full-stack developer and I run Nimpact Environmental. I hold Google's Data Analytics certificate and an AutoCAD certificate from SAIT in Calgary, and have studied machine learning through Stanford Online. I like projects with hardware, fieldwork or a real question at one end, and a phone in someone's pocket at the other.</p>
-    <p>Everything on this page runs on one Linux box I administer myself: systemd services, nginx, nightly backups, and an AI agent I talk to from my phone.</p>
+    <p>I'm a self-taught, full-stack developer and I run Nimpact Environmental. Before software I spent about ten years in exploration drilling, including supervising core drilling for Suncor alongside its geologists.</p>
+    <p> I hold Google's Data Analytics certificate and an AutoCAD certificate from SAIT in Calgary, and have studied machine learning through Stanford Online. I like projects with hardware, fieldwork or a real question at one end, and a phone in someone's pocket at the other.</p>
+    <p>Nearly everything on this page runs on one Linux box I administer myself: systemd services, nginx, nightly backups, and an AI agent I talk to from my phone.</p>
   </div>
   <div>
     <h2>Say hi</h2>
@@ -457,7 +538,7 @@ if (location.hash==='#ds') show('ds');
     v=Math.max(0,Math.min(.999,v));
     out+=`<rect x="${40+q*20}" y="${30+r*20}" width="18" height="18" rx="3" fill="${ramp[Math.floor(v*6)]}"/>`;
   }
-  out+='<circle cx="120" cy="190" r="46" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/><text x="172" y="272" fill="#fff" font-size="12" font-family="system-ui">low for 4 of the last 5 seasons</text>';
+  out+='<circle cx="120" cy="190" r="46" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/><text x="120" y="290" fill="#fff" font-size="12" font-family="system-ui">low for 4 of the last 5 seasons</text>';
   s.innerHTML=out;
 })();
 
@@ -465,6 +546,7 @@ if (location.hash==='#ds') show('ds');
 fetch('skyledger.json').then(r=>r.json()).then(d=>{
   document.getElementById('sk-draws').textContent=d.draws.toLocaleString();
   document.getElementById('sk-rules').textContent=d.rules;
+  document.getElementById('sk-standing').textContent=d.standing;
   const pts=d.pts.map(p=>({...p,a:Math.abs(p.i),b:Math.abs(p.o)})).sort((p,q)=>q.a-p.a);
   const W=460,row=15,top=22,H=top+pts.length*row+36,L=8,R=W-10,max=5;
   const X=v=>L+(R-L)*v/max;
